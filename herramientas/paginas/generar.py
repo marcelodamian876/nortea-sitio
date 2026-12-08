@@ -10,6 +10,7 @@ Uso, desde la raíz del repositorio:
   Si cambias esas partes en index.html, vuelve a correr este script.
 · Las versiones de CSS y JS (?v=...) también se toman de index.html.
 · También escribe /servicios/index.html (todos los servicios por grupo), sitemap.xml y llms.txt.
+· Las guías (/guias/ y /guias/<slug>/) salen de data/guias.json. En sus textos, [texto](/ruta/) se vuelve un enlace.
 """
 import datetime
 import html
@@ -94,6 +95,52 @@ def frase(nombre):
     return nombre[0].lower() + nombre[1:]
 
 
+ENLACE_MD = re.compile(r"\[([^\]]+)\]\(((?:/|https://)[^)\s]*)\)")
+
+
+def enlaces(texto):
+    """Texto de las guías → HTML: escapa todo y convierte [texto](/ruta/) en enlaces."""
+    def a(m):
+        externo = m.group(2).startswith("https://")
+        return f'<a href="{m.group(2)}"{" rel=\"noopener\"" if externo else ""}>{m.group(1)}</a>'
+    return ENLACE_MD.sub(a, esc(texto))
+
+
+def plano(texto):
+    """El mismo texto sin la marca de enlaces (para JSON-LD y llms.txt)."""
+    return ENLACE_MD.sub(r"\1", texto)
+
+
+def ancla(texto):
+    import unicodedata
+    t = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+         "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def fecha_larga(iso):
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
+
+
+def textos_guia(g):
+    """Todo el texto de una guía, para calcular el tiempo de lectura."""
+    partes = [g["corta"]] + g.get("intro", [])
+    for s in g["secciones"]:
+        partes += [s["h2"]] + s.get("p", []) + s.get("p2", [])
+        partes += [i if isinstance(i, str) else i["t"] + " " + i["d"] for i in s.get("lista", [])]
+    partes += [q["p"] + " " + q["r"] for q in g["faq"]]
+    return plano(" ".join(partes))
+
+
+def leer_guias():
+    ruta = os.path.join(RAIZ, "data/guias.json")
+    return json.loads(leer("data/guias.json"))["guias"] if os.path.exists(ruta) else []
+
+
 def principales(paginas, grupo):
     """Servicios principales de un grupo (los que no tienen "padre")."""
     return [p for p in paginas if p["grupo"] == grupo and not p.get("padre")]
@@ -108,20 +155,21 @@ def hijos_de(paginas):
     return hijos
 
 
-def pie_servicios(grupos, paginas):
+def pie_servicios(grupos, paginas, hay_guias=False):
     """Servicios principales por grupo para el pie de todas las páginas (se escribe en index.html).
     Las páginas secundarias no van en el pie: se llega a ellas desde /servicios/ y desde su servicio principal."""
     bloques = []
     for g in grupos:
         items = "".join(f'<li><a href="/{p["slug"]}/">{esc(p["nombre"])}</a></li>' for p in principales(paginas, g["id"]))
         bloques.append(f'        <div><h3>{esc(g["nombre"])}</h3><ul role="list">{items}</ul></div>')
+    guias = '<span aria-hidden="true">·</span><a href="/guias/">Guías para construir y remodelar</a>' if hay_guias else ""
     return ('<nav class="container footer__servicios" aria-label="Servicios">\n'
             '      <h2 class="footer__title"><a href="/servicios/">Servicios</a></h2>\n'
             '      <div class="footer__grupos">\n' + "\n".join(bloques) + '\n      </div>\n'
-            '      <p class="footer__todos"><a href="/servicios/">Ver todos los servicios</a></p>\n    </nav>')
+            f'      <p class="footer__todos"><a href="/servicios/">Ver todos los servicios</a>{guias}</p>\n    </nav>')
 
 
-def cabeza(titulo, descripcion, url, og_titulo, ga, v, ld):
+def cabeza(titulo, descripcion, url, og_titulo, ga, v, ld, og_tipo="website", fuente="data/servicios.json"):
     return f"""<!doctype html>
 <html lang="es-MX">
 <head>
@@ -134,8 +182,8 @@ def cabeza(titulo, descripcion, url, og_titulo, ga, v, ld):
   <meta name="robots" content="index, follow">
   {ga}
 
-  <!-- Página generada con herramientas/paginas/generar.py a partir de data/servicios.json: edita ahí, no aquí. -->
-  <meta property="og:type" content="website">
+  <!-- Página generada con herramientas/paginas/generar.py a partir de {fuente}: edita ahí, no aquí. -->
+  <meta property="og:type" content="{og_tipo}">
   <meta property="og:locale" content="es_MX">
   <meta property="og:site_name" content="NORTEA Ingeniería y Construcción">
   <meta property="og:title" content="{esc(og_titulo)} · NORTEA">
@@ -171,11 +219,18 @@ def main():
     nombre_grupo = {g["id"]: g["nombre"] for g in grupos}
     por_slug = {p["slug"]: p for p in paginas}
     hijos = hijos_de(paginas)
+    guias = leer_guias()
+    guias_de = {}   # {slug de servicio: [guías que lo tratan]}
+    for g in guias:
+        for s in g["servicios"]:
+            if s not in por_slug:
+                sys.exit(f"La guía {g['slug']} menciona un servicio que no existe: {s}")
+            guias_de.setdefault(s, []).append(g)
 
     # 1) La lista agrupada de servicios va en el pie de la portada (y de ahí a todas las páginas)
     portada = leer("index.html")
     viejo = entre(portada, '<nav class="container footer__servicios"', "</nav>")
-    if escribir_si_cambia("index.html", portada.replace(viejo, pie_servicios(grupos, paginas), 1)):
+    if escribir_si_cambia("index.html", portada.replace(viejo, pie_servicios(grupos, paginas, bool(guias)), 1)):
         print("ok index.html (servicios del pie)")
     portada = leer("index.html")
 
@@ -280,8 +335,21 @@ def main():
             for o in hermanos)
         otros += '\n          <li><a class="svc-otros__todos" href="/servicios/"><span>Ver todos los servicios</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>'
         form = p.get("form", "")
+        # Guías que tratan este servicio: van entre las preguntas frecuentes y el cierre
+        seccion_guias = "" if p["slug"] not in guias_de else f"""
+    <section class="section" aria-labelledby="svc-guias">
+      <div class="container">
+        <h2 class="section-title reveal" id="svc-guias"><span class="eyebrow">Guías</span> Antes de empezar, lee esto</h2>
+        <ul class="svc-otros" role="list">
+""" + "\n".join(
+            f'          <li><a href="/guias/{g["slug"]}/"><span>{esc(g["nombre"])}</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>'
+            for g in guias_de[p["slug"]]) + """
+        </ul>
+      </div>
+    </section>
+"""
 
-        miga_padre = (f'<a href="/{padre["slug"]}/">{esc(padre["nombre"])}</a><span aria-hidden="true">/</span>' if padre else "")
+        miga_padre =(f'<a href="/{padre["slug"]}/">{esc(padre["nombre"])}</a><span aria-hidden="true">/</span>' if padre else "")
         foto_hero = ("" if not principal else
                      f'\n        <figure class="svc-hero__foto">{img(principal, propios, "(min-width: 900px) 45vw, 100vw", lazy=False, prioridad=True)}'
                      f'<figcaption>{esc(principal["pie"])}</figcaption></figure>')
@@ -333,7 +401,7 @@ def main():
         </div>
       </div>
     </section>
-
+{seccion_guias}
 {cierre_cta(p["wa"], "servicio-" + p["slug"] + "-cierre", form)}
 
     <section class="section" aria-labelledby="svc-otros">
@@ -409,16 +477,179 @@ def main():
     else:
         print("sin cambios /servicios/")
 
-    escribir_sitemap(paginas, cambiadas)
-    escribir_llms(datos)
+    # 4) Guías: una página por guía (/guias/<slug>/) y el índice /guias/
+    flecha = '<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>'
+    negocio = {"@type": "GeneralContractor", "@id": f"{DOMINIO}/#negocio", "name": "NORTEA Ingeniería y Construcción", "url": f"{DOMINIO}/"}
+
+    def foto_de(g):
+        spec = g.get("foto")
+        if not spec:
+            return None
+        foto = dict(por_slug[spec["servicio"]]["fotos"][spec["n"]])
+        if spec.get("pie"):
+            foto["pie"] = spec["pie"]
+        return foto
+
+    for g in guias:
+        url = f"{DOMINIO}/guias/{g['slug']}/"
+        foto = foto_de(g)
+        palabras = len(textos_guia(g).split())
+        minutos = max(1, round(palabras / 200))
+        imagenes = ([f"{DOMINIO}/{foto['src']}"] if foto else []) + [f"{DOMINIO}/assets/img/marca/og-nortea.jpg"]
+        ld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"{DOMINIO}/"},
+                {"@type": "ListItem", "position": 2, "name": "Guías", "item": f"{DOMINIO}/guias/"},
+                {"@type": "ListItem", "position": 3, "name": g["nombre"], "item": url}]},
+            {"@type": "Article", "@id": url + "#guia", "headline": g["h1"], "description": g["descripcion"],
+             "abstract": plano(g["corta"]), "inLanguage": "es-MX", "url": url, "mainEntityOfPage": url,
+             "datePublished": g["fecha"], "dateModified": g["actualizada"], "image": imagenes, "wordCount": palabras,
+             "author": negocio,
+             "publisher": {**negocio, "logo": {"@type": "ImageObject", "url": f"{DOMINIO}/assets/img/marca/perfil-google.jpg"}},
+             "about": [{"@type": "Service", "@id": f"{DOMINIO}/{s}/#servicio", "name": por_slug[s]["h1"]} for s in g["servicios"]],
+             "citation": [f["url"] for f in g.get("fuentes", [])]},
+            {"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q["p"], "acceptedAnswer": {"@type": "Answer", "text": plano(q["r"])}} for q in g["faq"]]},
+        ]}
+        bloques = []
+        for s in g["secciones"]:
+            partes = [f'        <h2 id="{ancla(s["h2"])}">{esc(s["h2"])}</h2>']
+            partes += [f"        <p>{enlaces(t)}</p>" for t in s.get("p", [])]
+            if s.get("lista"):
+                etiqueta = "ol" if s.get("ordenada") else "ul"
+                items = [f"          <li>{enlaces(i)}</li>" if isinstance(i, str)
+                         else f"          <li><strong>{enlaces(i['t'])}</strong> {enlaces(i['d'])}</li>" for i in s["lista"]]
+                clase = "guia__lista guia__lista--pasos" if s.get("ordenada") else "guia__lista"
+                partes.append(f'        <{etiqueta} class="{clase}">\n' + "\n".join(items) + f"\n        </{etiqueta}>")
+            partes += [f"        <p>{enlaces(t)}</p>" for t in s.get("p2", [])]
+            bloques.append("\n".join(partes))
+        intro = "\n".join(f"        <p>{enlaces(t)}</p>" for t in g.get("intro", []))
+        figura = "" if not foto else (f'        <figure class="guia__foto">{img(foto, propios, "(min-width: 820px) 760px, 100vw")}'
+                                      f'<figcaption>{esc(foto["pie"])}</figcaption></figure>')
+        fuentes = "" if not g.get("fuentes") else (
+            '        <aside class="guia__fuentes" aria-labelledby="guia-fuentes"><h2 id="guia-fuentes">Fuentes</h2><ul>'
+            + "".join(f'<li><a href="{esc(f["url"])}" rel="noopener">{esc(f["texto"])}</a></li>' for f in g["fuentes"])
+            + "</ul></aside>")
+        preguntas = "\n".join(
+            f'          <details class="svc-faq__item"><summary>{esc(q["p"])}</summary><p>{enlaces(q["r"])}</p></details>' for q in g["faq"])
+        servicio_cta = por_slug.get(g.get("cta") or "")
+        wa_clave = servicio_cta["wa"] if servicio_cta else "general"
+        form = servicio_cta.get("form", "") if servicio_cta else ""
+        relacionados = "\n".join(
+            f'          <li><a href="/{s}/"><span>{esc(por_slug[s]["nombre"])}</span>{flecha}</a></li>' for s in g["servicios"])
+        otras = "\n".join(
+            f'          <li><a href="/guias/{o["slug"]}/"><span>{esc(o["nombre"])}</span>{flecha}</a></li>' for o in guias if o["slug"] != g["slug"])
+        otras += f'\n          <li><a class="svc-otros__todos" href="/guias/"><span>Ver todas las guías</span>{flecha}</a></li>'
+        main_html = f"""    <article class="guia" aria-labelledby="guia-titulo">
+    <header class="svc-hero svc-hero--indice">
+      <div class="container guia__ancho">
+        <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/guias/">Guías</a><span aria-hidden="true">/</span><span aria-current="page">{esc(g["nombre"])}</span></nav>
+        <h1 class="svc-hero__titulo guia__titulo" id="guia-titulo">{esc(g["h1"])}</h1>
+        <p class="guia__meta">Guía de NORTEA Ingeniería y Construcción · Actualizada el <time datetime="{g["actualizada"]}">{fecha_larga(g["actualizada"])}</time> · {minutos} min de lectura</p>
+      </div>
+    </header>
+
+    <div class="section guia__seccion">
+      <div class="container guia__cuerpo">
+        <div class="guia__corta"><p class="guia__corta-titulo">Respuesta corta</p><p>{enlaces(g["corta"])}</p></div>
+{intro}
+{figura}
+{chr(10).join(bloques)}
+{fuentes}
+      </div>
+    </div>
+
+    <section class="section section--light" aria-labelledby="guia-faq">
+      <div class="container svc-faq">
+        <h2 class="section-title reveal" id="guia-faq"><span class="eyebrow">Preguntas frecuentes</span> Lo que más nos preguntan</h2>
+        <div class="svc-faq__lista">
+{preguntas}
+        </div>
+      </div>
+    </section>
+    </article>
+
+{cierre_cta(wa_clave, "guia-" + g["slug"] + "-cierre", form)}
+
+    <section class="section" aria-labelledby="guia-servicios">
+      <div class="container">
+        <h2 class="section-title reveal" id="guia-servicios"><span class="eyebrow">NORTEA</span> Servicios relacionados</h2>
+        <ul class="svc-otros" role="list">
+{relacionados}
+        </ul>
+        <h3 class="guia__otras">Otras guías</h3>
+        <ul class="svc-otros" role="list">
+{otras}
+        </ul>
+      </div>
+    </section>"""
+        pagina = (cabeza(g["titulo"], g["descripcion"], url, g["h1"], ga, v, ld, og_tipo="article", fuente="data/guias.json")
+                  + cuerpo(main_html))
+        if escribir_si_cambia(f"guias/{g['slug']}/index.html", pagina):
+            cambiadas.append("guias/" + g["slug"])
+            print("ok /guias/" + g["slug"] + "/")
+        else:
+            print("sin cambios /guias/" + g["slug"] + "/")
+
+    if guias:
+        url = f"{DOMINIO}/guias/"
+        titulo = "Guías para construir y remodelar en Monterrey (2027) | NORTEA"
+        descripcion = ("Guías de NORTEA para construir o remodelar en Monterrey en 2027: cómo elegir constructora, "
+                       "qué estudios y permisos necesitas y si tu casa aguanta otro piso.")
+        ld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"{DOMINIO}/"},
+                {"@type": "ListItem", "position": 2, "name": "Guías", "item": url}]},
+            {"@type": "CollectionPage", "@id": url + "#guias", "name": "Guías para construir y remodelar en Monterrey",
+             "url": url, "inLanguage": "es-MX", "publisher": {"@id": f"{DOMINIO}/#negocio"},
+             "mainEntity": {"@type": "ItemList", "itemListElement": [
+                 {"@type": "ListItem", "position": i + 1, "name": g["h1"], "url": f"{DOMINIO}/guias/{g['slug']}/"} for i, g in enumerate(guias)]}},
+        ]}
+        tarjetas = []
+        for g in guias:
+            foto = foto_de(g)
+            foto_html = (f'<div class="svc-tarjeta__foto">{img(foto, propios, "(min-width: 1000px) 30vw, (min-width: 640px) 45vw, 100vw")}</div>'
+                         if foto else "")
+            tarjetas.append(
+                f'          <li class="svc-tarjeta reveal"><a class="svc-tarjeta__enlace" href="/guias/{g["slug"]}/">{foto_html}'
+                f'<div class="svc-tarjeta__texto"><h2>{esc(g["h1"])}</h2><p>{esc(g["descripcion"])}</p>'
+                f'<span class="svc-tarjetas__ir">Leer guía {flecha}</span></div></a></li>')
+        main_html = f"""    <section class="svc-hero svc-hero--indice" aria-labelledby="svc-titulo">
+      <div class="container">
+        <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Guías</span></nav>
+        <h1 class="svc-hero__titulo" id="svc-titulo">Guías para construir y remodelar en Monterrey</h1>
+        <p class="svc-hero__lead">Respuestas claras a lo que más nos preguntan antes de empezar una obra en 2027: estudios, permisos, cotizaciones y cómo elegir constructora.</p>
+      </div>
+    </section>
+
+    <section class="section guias-indice" aria-label="Guías">
+      <div class="container">
+        <ul class="svc-tarjetas svc-tarjetas--{len(guias)}" role="list">
+{chr(10).join(tarjetas)}
+        </ul>
+      </div>
+    </section>
+
+{cierre_cta("general", "guias-cierre", "")}"""
+        if escribir_si_cambia("guias/index.html", cabeza(titulo, descripcion, url, "Guías para construir y remodelar en Monterrey", ga, v, ld,
+                                                         fuente="data/guias.json") + cuerpo(main_html)):
+            cambiadas.append("guias")
+            print("ok /guias/")
+        else:
+            print("sin cambios /guias/")
+
+    escribir_sitemap(paginas, cambiadas, guias)
+    escribir_llms(datos, guias)
 
 
-def escribir_sitemap(paginas, cambiadas):
-    """Conserva las entradas que no son de servicios y pone (o actualiza) /servicios/ y cada servicio."""
+def escribir_sitemap(paginas, cambiadas, guias=()):
+    """Conserva las entradas que no son de servicios y pone (o actualiza) /servicios/, cada servicio y las guías."""
     hoy = datetime.date.today().isoformat()
     actual = leer("sitemap.xml")
     previas = dict(re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>", actual))
     generadas = [("servicios", 0.9)] + [(p["slug"], 0.7 if p.get("padre") else 0.8) for p in paginas]
+    if guias:
+        generadas += [("guias", 0.6)] + [("guias/" + g["slug"], 0.6) for g in guias]
     propias = {f"{DOMINIO}/{s}/" for s, _ in generadas}
 
     def existe(loc):   # quita del sitemap las páginas que ya no existen (por ejemplo, un servicio que se renombró)
@@ -438,7 +669,7 @@ def escribir_sitemap(paginas, cambiadas):
     print("ok sitemap.xml")
 
 
-def escribir_llms(datos):
+def escribir_llms(datos, guias=()):
     """Resumen del negocio en Markdown para asistentes de IA (propuesta llms.txt)."""
     z = datos["zonas"]
     lineas = [
@@ -457,6 +688,10 @@ def escribir_llms(datos):
             lineas.append(f"- [{p['h1']}]({DOMINIO}/{p['slug']}/): {p['lead']}")
             for h in hijos.get(p["slug"], []):
                 lineas.append(f"  - [{h['h1']}]({DOMINIO}/{h['slug']}/): {h['lead']}")
+        lineas.append("")
+    if guias:
+        lineas.append("## Guías (respuesta corta de cada una)")
+        lineas += [f"- [{g['h1']}]({DOMINIO}/guias/{g['slug']}/): {plano(g['corta'])}" for g in guias]
         lineas.append("")
     lineas += ["## Zona de servicio", ", ".join(z[:-1]) + " y " + z[-1] + " (Nuevo León, México).", "",
                "## Contacto",

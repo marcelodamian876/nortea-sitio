@@ -1,0 +1,248 @@
+{
+  "_nota": "Guías de nortea.mx/guias/. Las publica herramientas/paginas/generar.py (edita aquí, no en las páginas). En cualquier texto, [texto](/ruta/) se vuelve un enlace. Reglas: sin precios ni datos inventados; la respuesta corta va primero; cada dato de reglamento o clima lleva su fuente.",
+  "guias": [
+    {
+      "slug": "como-elegir-constructora-en-monterrey",
+      "nombre": "Cómo elegir constructora en Monterrey",
+      "titulo": "Cómo elegir constructora en Monterrey (guía 2027) | NORTEA",
+      "descripcion": "10 preguntas para hacerle a una constructora en Monterrey antes de contratarla: cotización por escrito, quién dirige la obra, permisos, pagos y garantía.",
+      "h1": "Cómo elegir constructora en Monterrey en 2027: 10 preguntas antes de contratar",
+      "fecha": "2026-12-08",
+      "actualizada": "2026-12-08",
+      "foto": {"servicio": "construccion-de-casas", "n": 0, "pie": "Armado de acero de columnas y trabes en una obra de NORTEA"},
+      "cta": null,
+      "corta": "Elige la constructora que te dé una cotización formal por escrito con conceptos y alcances, que revise tu terreno o tu casa antes de cotizar, que te diga quién dirige la obra y quién tramita los permisos, que ligue los pagos al avance y que te enseñe obras reales que puedas comprobar. Si no responde con claridad las 10 preguntas de esta guía, sigue buscando.",
+      "intro": [
+        "En Monterrey hay desde maestros de obra independientes hasta constructoras grandes, y los precios cambian mucho de una cotización a otra. Estas preguntas te sirven para comparar a todos con el mismo criterio, aunque al final no nos contrates a nosotros."
+      ],
+      "secciones": [
+        {
+          "h2": "Las 10 preguntas que debes hacer",
+          "ordenada": true,
+          "lista": [
+            {"t": "¿Me das la cotización por escrito, con conceptos y cantidades?", "d": "Un total en un mensaje no sirve para comparar ni para reclamar después. Pide conceptos, cantidades, unidades y precios unitarios, y que diga con claridad qué incluye y qué no: demoliciones, retiro de escombro, permisos, materiales y acabados."},
+            {"t": "¿Van a revisar el terreno o la casa antes de cotizar?", "d": "Para una casa nueva, la base es un [estudio de mecánica de suelos](/estudio-de-mecanica-de-suelos/); para ampliar, una revisión de la cimentación y la estructura que ya existen. Una cotización sin revisar nada es una adivinanza."},
+            {"t": "¿Quién dirige la obra y quién va a estar en el sitio?", "d": "Pregunta el nombre del ingeniero o arquitecto responsable, quién coordina a las cuadrillas y cada cuánto se revisa la obra."},
+            {"t": "¿Quién tramita los permisos y quién firma como responsable?", "d": "En Monterrey, el Reglamento para las Construcciones pide, según el tipo de obra, planos y la firma de un Director Responsable de Obra (DRO). Cada municipio tiene su propio reglamento: aclara quién hace el trámite y si su costo está incluido."},
+            {"t": "¿Firmamos un contrato?", "d": "Debe decir el alcance, el precio, el programa de obra, la forma de pago y qué pasa si alguna de las partes no cumple. Lo que no está por escrito es difícil de reclamar."},
+            {"t": "¿Cómo se paga?", "d": "Lo común es un anticipo para arrancar y pagos conforme al avance verificado. Desconfía si te piden casi todo por adelantado."},
+            {"t": "¿Qué pasa si hay cambios o imprevistos?", "d": "Todo cambio se cotiza por escrito y se aprueba antes de hacerse. Así no hay sorpresas en la cuenta final."},
+            {"t": "¿Cómo me van a informar del avance?", "d": "Fotos, visitas o un reporte por etapa: lo que sea, pero acordado desde el principio."},
+            {"t": "¿Puedo ver obras suyas?", "d": "Pide fotos de obras reales, en proceso y terminadas, y revisa sus reseñas en Google. Desconfía de las fotos que parecen de catálogo."},
+            {"t": "¿Qué garantía dan y cómo es la entrega?", "d": "Pregunta qué cubre la garantía y por cuánto tiempo, y que quede por escrito. En la entrega, recorre la obra con el responsable y anota los pendientes antes de liquidar."}
+          ]
+        },
+        {
+          "h2": "Señales de alerta",
+          "lista": [
+            "Un precio muy por debajo de los demás, sin explicación de por qué.",
+            "Te piden la mayor parte del dinero antes de empezar.",
+            "No quieren poner nada por escrito: ni cotización, ni contrato, ni cambios.",
+            "Cotizan sin ver el lugar, sin fotos y sin medidas.",
+            "Nadie te dice quién es el responsable de la obra.",
+            "Te presionan para que decidas hoy."
+          ]
+        },
+        {
+          "h2": "Cómo comparar cotizaciones",
+          "p": [
+            "Compara concepto por concepto, con las mismas cantidades y las mismas especificaciones. Dos cotizaciones de un muro de tablaroca o de una losa pueden parecer iguales y no serlo: cambian el tipo y el espesor del material, el acero de refuerzo o si incluyen acabados.",
+            "Si una cotización es mucho más barata, revisa qué le falta: muchas veces no incluye retiro de escombro, permisos, instalaciones o acabados. Y si algo no se entiende, pregunta antes de firmar."
+          ]
+        },
+        {
+          "h2": "Así respondemos en NORTEA",
+          "p": ["Para que nos compares con el mismo criterio, estas son nuestras respuestas:"],
+          "lista": [
+            "Te entregamos una cotización formal por escrito, con conceptos y alcances definidos.",
+            "Antes de cotizar revisamos alcance, medidas y condiciones; cuando hace falta, agendamos una visita.",
+            "Si vas a ampliar, primero revisamos la cimentación y la estructura existente.",
+            "Hacemos el [proyecto ejecutivo](/proyectos-ejecutivos/): planos, levantamiento topográfico, mecánica de suelos y cálculo estructural.",
+            "Trabajamos con un anticipo acordado, te compartimos el avance durante la obra y entregamos contigo el trabajo terminado."
+          ]
+        }
+      ],
+      "faq": [
+        {"p": "¿Cuántas cotizaciones conviene pedir?", "r": "Al menos tres, con el mismo alcance y las mismas especificaciones, para que puedas compararlas concepto por concepto."},
+        {"p": "¿Es normal pagar un anticipo?", "r": "Sí, es común para comprar material y programar el arranque. Lo importante es que el resto se pague conforme al avance y que todo quede por escrito."},
+        {"p": "¿Necesito permiso para construir o remodelar?", "r": "Depende del tipo de obra y del municipio. Las obras nuevas y las ampliaciones suelen requerir licencia de construcción; para trabajos menores los requisitos cambian. Confírmalo con Desarrollo Urbano de tu municipio antes de empezar."},
+        {"p": "¿Qué es un Director Responsable de Obra (DRO)?", "r": "Es la persona reconocida por la ley que asume la responsabilidad técnica de elaborar o revisar el proyecto de una obra. En Monterrey, el reglamento lo pide según el tipo de construcción."}
+      ],
+      "servicios": ["construccion-de-casas", "remodelacion-de-casas", "ampliacion-de-casas", "proyectos-ejecutivos"],
+      "fuentes": [
+        {"texto": "Reglamento para las Construcciones del Municipio de Monterrey (PDF)", "url": "https://www.monterrey.gob.mx/pdf/reglamentos/1/Reglamento_para_las_Construcciones_del_Municipio_de_Monterrey.pdf"}
+      ]
+    },
+    {
+      "slug": "construir-o-remodelar-en-monterrey",
+      "nombre": "Construir o remodelar en Monterrey",
+      "titulo": "Construir o remodelar en Monterrey: guía 2027 | NORTEA",
+      "descripcion": "Pasos para construir o remodelar tu casa en Monterrey en 2027: qué estudios hacer, permisos, cotizaciones y cómo programar la obra con las lluvias y el calor.",
+      "h1": "Construir o remodelar tu casa en Monterrey en 2027: guía paso a paso",
+      "fecha": "2026-12-08",
+      "actualizada": "2026-12-08",
+      "foto": {"servicio": "proyectos-ejecutivos", "n": 0},
+      "cta": null,
+      "corta": "Define qué necesitas y cuánto puedes invertir; conoce tu terreno o tu casa con los estudios necesarios (topografía, mecánica de suelos y cálculo estructural); haz el proyecto completo antes de empezar; saca la licencia de tu municipio; compara cotizaciones formales por escrito y programa la obra cuidando la temporada de lluvias, que en Monterrey suele pegar más fuerte en septiembre.",
+      "intro": [
+        "Si en 2027 vas a construir tu casa, subir un piso o remodelar, el orden en que hagas las cosas pesa tanto como el presupuesto. Esta es la secuencia que recomendamos para el área metropolitana de Monterrey."
+      ],
+      "secciones": [
+        {
+          "h2": "1. Define qué necesitas y cuánto puedes invertir",
+          "p": [
+            "Haz una lista de espacios y de prioridades: qué es indispensable y qué puede esperar. Ponle un tope al presupuesto y aparta una parte para imprevistos, porque en toda obra aparecen.",
+            "Si el dinero no alcanza para todo, conviene hacer la obra por etapas: primero la estructura y lo que queda oculto, como las instalaciones; después los acabados."
+          ]
+        },
+        {
+          "h2": "2. Conoce tu terreno o tu casa",
+          "p": ["En el área metropolitana de Monterrey el suelo y la topografía cambian mucho de una colonia a otra, así que no conviene suponer. Según tu obra, estos son los estudios base:"],
+          "lista": [
+            {"t": "Levantamiento topográfico:", "d": "medidas, niveles y colindancias reales del terreno. [Más sobre el levantamiento](/levantamiento-topografico/)."},
+            {"t": "Estudio de mecánica de suelos:", "d": "qué tan resistente es el terreno y qué cimentación necesita lo que vas a construir. [Más sobre el estudio](/estudio-de-mecanica-de-suelos/)."},
+            {"t": "Revisión estructural:", "d": "si vas a ampliar o subir un piso, hay que saber qué carga soporta lo que ya está construido. [Guía para saber si tu casa aguanta un segundo piso](/guias/mi-casa-aguanta-un-segundo-piso/)."},
+            {"t": "Estudio hidrológico:", "d": "si el terreno está en pendiente, cerca de un arroyo o recibe agua de lluvia de otros predios. [Más sobre el estudio hidrológico](/estudio-hidrologico/)."}
+          ]
+        },
+        {
+          "h2": "3. Haz el proyecto completo antes de empezar",
+          "p": [
+            "El [proyecto ejecutivo](/proyectos-ejecutivos/) reúne los [planos arquitectónicos](/planos-arquitectonicos/), el [cálculo estructural](/calculo-estructural/) y las instalaciones. Con [renders](/renders-arquitectonicos/) puedes ver cómo quedará antes de construir y decidir los acabados con calma.",
+            "Los cambios a media obra son de lo que más encarece una construcción: cada muro que se mueve o cada instalación que se rehace se paga dos veces. Decidir en papel sale mucho más barato."
+          ]
+        },
+        {
+          "h2": "4. Saca los permisos de tu municipio",
+          "p": [
+            "La licencia de construcción se tramita en el municipio donde está la obra. En Monterrey, el Reglamento para las Construcciones clasifica las obras por tipo y, según el tipo, pide planos y la firma de un Director Responsable de Obra (DRO).",
+            "San Pedro, Guadalupe, San Nicolás, Apodaca y los demás municipios tienen su propio reglamento, y los requisitos cambian. Antes de arrancar, confirma con Desarrollo Urbano de tu municipio qué te piden. Si vives en una privada o fraccionamiento, revisa también su reglamento interno, que puede tener reglas sobre alturas, fachadas y horarios de obra."
+          ]
+        },
+        {
+          "h2": "5. Compara cotizaciones por escrito",
+          "p": ["Pide al menos tres cotizaciones con el mismo alcance y compáralas concepto por concepto. En la guía [Cómo elegir constructora en Monterrey](/guias/como-elegir-constructora-en-monterrey/) están las 10 preguntas que conviene hacer antes de contratar."]
+        },
+        {
+          "h2": "6. Programa la obra con el clima de Monterrey",
+          "lista": [
+            {"t": "Lluvias:", "d": "septiembre suele ser el mes más lluvioso, y entre junio y noviembre pueden llegar tormentas tropicales. Programa excavaciones, cimentación y colados fuera de esos días, protege el material e impermeabiliza antes de la temporada."},
+            {"t": "Calor:", "d": "en verano el concreto pierde agua muy rápido. Conviene colar temprano y mantenerlo húmedo los primeros días (curado) para que no se agriete."},
+            {"t": "Tiempos de entrega:", "d": "confirma desde el principio cuánto tardan ventanas, muebles y acabados especiales, para que no detengan la obra al final."}
+          ]
+        },
+        {
+          "h2": "7. Durante la obra",
+          "lista": [
+            "Pide que todo cambio se cotice por escrito y se apruebe antes de hacerse.",
+            "Paga conforme al avance verificado.",
+            "Toma fotos de las instalaciones antes de que se cierren muros y plafones: te servirán para cualquier reparación futura.",
+            "Al terminar, recorre la obra con el responsable y anota los pendientes antes de liquidar."
+          ]
+        },
+        {
+          "h2": "Errores comunes",
+          "lista": [
+            "Empezar sin proyecto y decidir sobre la marcha.",
+            "Subir un piso sin revisar la estructura existente.",
+            "Elegir solo por precio, sin comparar qué incluye cada cotización.",
+            "Olvidar los permisos y tener que detener la obra.",
+            "Colar con lluvia, o no curar el concreto en pleno verano."
+          ]
+        }
+      ],
+      "faq": [
+        {"p": "¿Qué estudios necesito para construir una casa en Monterrey?", "r": "Como base, un levantamiento topográfico y un estudio de mecánica de suelos; con ellos se hace el cálculo estructural. Si el terreno está en pendiente o recibe escurrimientos, también conviene un estudio hidrológico."},
+        {"p": "¿Cuándo conviene empezar la obra?", "r": "Cuando ya tengas el proyecto y los permisos. Si tu obra incluye excavación, cimentación o losas, conviene programarlas fuera de la temporada de lluvias fuertes."},
+        {"p": "¿Se puede construir por etapas?", "r": "Sí. Lo recomendable es terminar primero la estructura y las instalaciones, y dejar los acabados para después. Lo que no conviene es dejar a medias lo estructural."},
+        {"p": "¿Cuánto cuesta construir o remodelar en Monterrey?", "r": "Depende de los metros, del sistema de construcción y de los acabados. Mándanos medidas y fotos por WhatsApp y te enviamos una cotización formal por escrito con cada concepto."}
+      ],
+      "servicios": ["proyectos-ejecutivos", "levantamiento-topografico", "estudio-de-mecanica-de-suelos", "calculo-estructural", "construccion-de-casas", "remodelacion-de-casas"],
+      "fuentes": [
+        {"texto": "Reglamento para las Construcciones del Municipio de Monterrey (PDF)", "url": "https://www.monterrey.gob.mx/pdf/reglamentos/1/Reglamento_para_las_Construcciones_del_Municipio_de_Monterrey.pdf"},
+        {"texto": "Clima promedio en Monterrey: lluvia por mes (WeatherSpark)", "url": "https://es.weatherspark.com/y/5154/Clima-promedio-en-Monterrey-M%C3%A9xico-durante-todo-el-a%C3%B1o"}
+      ]
+    },
+    {
+      "slug": "mi-casa-aguanta-un-segundo-piso",
+      "nombre": "¿Tu casa aguanta un segundo piso?",
+      "titulo": "¿Tu casa aguanta un segundo piso? Guía Monterrey 2027 | NORTEA",
+      "descripcion": "Cómo saber si tu casa aguanta un segundo o tercer piso: qué se revisa, concreto o construcción ligera, permisos en Monterrey y errores comunes. Guía 2027.",
+      "h1": "¿Tu casa aguanta un segundo piso? Qué revisar antes de construir en Monterrey (2027)",
+      "fecha": "2026-12-08",
+      "actualizada": "2026-12-08",
+      "foto": {"servicio": "construccion-de-segundo-piso", "n": 0, "pie": "Volumen ligero en altura durante la obra · Monterrey"},
+      "cta": "construccion-de-segundo-piso",
+      "corta": "No se puede saber a simple vista. Antes de construir un segundo o tercer piso hay que revisar la cimentación y la estructura existente con un cálculo estructural, de preferencia apoyado en un estudio de mecánica de suelos. Si la casa no soporta más concreto, la construcción ligera con steel frame pesa mucho menos y suele resolverlo. Además, necesitas licencia de construcción de tu municipio.",
+      "intro": [
+        "Construir hacia arriba es la forma más común de ganar espacio sin perder patio. Pero el peso del piso nuevo baja por muros, castillos y columnas hasta la cimentación y el suelo, y todo ese camino tiene que aguantarlo."
+      ],
+      "secciones": [
+        {
+          "h2": "Por qué no basta con ver la casa",
+          "p": [
+            "Muchas casas se diseñaron para un solo nivel. Aunque se vean sólidas, su cimentación, sus castillos o su losa pueden no estar pensados para más peso, y una sobrecarga se nota después en grietas, puertas que se atoran o hundimientos.",
+            "Por eso el primer paso no es cotizar el piso nuevo, sino revisar lo que ya existe."
+          ]
+        },
+        {
+          "h2": "Qué se revisa antes de construir",
+          "lista": [
+            {"t": "Cimentación:", "d": "qué tipo es y de qué medidas. A veces se hace una cala, una pequeña excavación junto a un muro, para verla."},
+            {"t": "Castillos, columnas y trabes:", "d": "si existen, de qué medidas son y qué acero llevan."},
+            {"t": "Losa actual:", "d": "su espesor, su estado y si puede trabajar como piso del nuevo nivel."},
+            {"t": "Grietas y humedades:", "d": "las que ya existen dicen mucho de cómo se está comportando la casa."},
+            {"t": "Suelo:", "d": "un [estudio de mecánica de suelos](/estudio-de-mecanica-de-suelos/) indica cuánto peso más puede recibir el terreno."},
+            {"t": "Instalaciones y escalera:", "d": "por dónde subirán el agua, el drenaje y la electricidad, y dónde irá la escalera sin quitarle espacio a la planta baja."}
+          ],
+          "p2": ["Con esa información, el [cálculo estructural](/calculo-estructural/) dice si la casa aguanta tal como está, si hay que reforzarla o si conviene un sistema más ligero."]
+        },
+        {
+          "h2": "Concreto o construcción ligera",
+          "p": ["Las dos opciones funcionan si se calculan bien; la diferencia está en el peso y en los tiempos."],
+          "lista": [
+            {"t": "Concreto y block:", "d": "es lo tradicional y lo que más gente conoce. Pesa más y hay que esperar a que el concreto fragüe."},
+            {"t": "Construcción ligera (steel frame):", "d": "estructura de perfiles de acero galvanizado, forrada con Durock por fuera y tablaroca por dentro, con aislante entre ambas caras. Pesa mucho menos y se construye más rápido; por eso es de los usos más comunes para subir un piso. [Más sobre construcción ligera](/construccion-ligera/)."}
+          ],
+          "p2": ["Cuál conviene depende de lo que diga la revisión estructural y del uso que le darás al nuevo nivel."]
+        },
+        {
+          "h2": "Permisos y reglas de tu fraccionamiento",
+          "p": [
+            "Un piso nuevo es una ampliación y normalmente requiere licencia de construcción del municipio. En Monterrey, el Reglamento para las Construcciones pide, según el tipo de obra, planos y la firma de un Director Responsable de Obra (DRO); los demás municipios tienen sus propios requisitos.",
+            "Si vives en una privada o fraccionamiento, revisa también su reglamento interno, que puede tener reglas sobre alturas y fachadas."
+          ]
+        },
+        {
+          "h2": "Cómo se organiza la obra",
+          "lista": [
+            "En muchos casos puedes seguir viviendo en la casa, porque el trabajo es arriba; la obra se organiza por etapas.",
+            "Se define por dónde subirán el material y los trabajadores para afectar lo menos posible la planta baja.",
+            "Se programa para no dejar la azotea abierta en días de lluvia.",
+            "Al final se impermeabiliza la nueva azotea y se integran la fachada y los acabados."
+          ]
+        },
+        {
+          "h2": "Errores comunes",
+          "lista": [
+            "Construir el piso nuevo sin revisar la estructura existente.",
+            "Usar la losa actual como piso sin comprobar que lo aguanta.",
+            "Olvidar la escalera o dejarla donde estorba.",
+            "No prever las instalaciones del nuevo nivel.",
+            "Cotizar solo el piso nuevo, sin los refuerzos que pueda necesitar la casa."
+          ]
+        }
+      ],
+      "faq": [
+        {"p": "¿Cuánto cuesta construir un segundo piso en Monterrey?", "r": "Depende de los metros, del sistema de construcción, de los acabados y de si la casa necesita refuerzos. Mándanos medidas y fotos por WhatsApp y te enviamos una cotización formal por escrito con cada concepto."},
+        {"p": "¿Se puede construir un tercer piso?", "r": "Sí, si el cálculo estructural y el suelo lo permiten, y si lo autorizan tu municipio y el reglamento de tu fraccionamiento."},
+        {"p": "¿Qué pasa si mi casa no aguanta?", "r": "Muchas veces se puede reforzar la cimentación y la estructura, o construir con sistema ligero para cargar menos peso. El cálculo estructural indica qué conviene en tu caso."},
+        {"p": "¿Tengo que salirme de la casa durante la obra?", "r": "En muchos casos no, porque el trabajo es arriba. Lo platicamos al revisar tu proyecto para organizar la obra por etapas."}
+      ],
+      "servicios": ["construccion-de-segundo-piso", "construccion-ligera", "calculo-estructural", "estudio-de-mecanica-de-suelos", "ampliacion-de-casas"],
+      "fuentes": [
+        {"texto": "Reglamento para las Construcciones del Municipio de Monterrey (PDF)", "url": "https://www.monterrey.gob.mx/pdf/reglamentos/1/Reglamento_para_las_Construcciones_del_Municipio_de_Monterrey.pdf"}
+      ]
+    }
+  ]
+}

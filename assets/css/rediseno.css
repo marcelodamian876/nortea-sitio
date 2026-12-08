@@ -259,3 +259,39 @@
 .servicios__todos { margin-top: 28px; text-align: center; }
 .btn--outline-dark { color: var(--navy); border-color: var(--navy); background: transparent; }
 .btn--outline-dark:hover { background: var(--navy); color: var(--white); }
+
+/* =====================================================================
+   Guías (/guias/ y /guias/<slug>/), generadas con herramientas/paginas/generar.py desde data/guias.json
+   ===================================================================== */
+.guia__titulo { max-width: 24ch; font-size: clamp(1.8rem, 6.5vw, 2.9rem); }
+.guia__meta { margin-top: 16px; font-size: .9rem; color: var(--on-dark-soft); }
+/* Encabezado y texto de la guía en la misma columna de lectura */
+.guia__ancho, .guia__cuerpo { max-width: 760px; }
+.guia__cuerpo { color: var(--ink); }
+.guia__cuerpo > p { margin-top: 16px; font-size: 1.06rem; line-height: 1.7; color: var(--ink-soft); }
+.guia__cuerpo h2 { margin-top: 44px; font-size: clamp(1.3rem, 4.6vw, 1.7rem); line-height: 1.25; color: var(--navy); scroll-margin-top: calc(var(--header-h) + 16px); }
+.guia__cuerpo a { color: var(--navy); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.guia__cuerpo a:hover { color: var(--gold); }
+.guia__corta { padding: 22px 24px; background: var(--cream); border-left: 4px solid var(--gold); border-radius: var(--radius); }
+.guia__corta-titulo { font-family: var(--f-head); font-weight: 700; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.guia__corta p + p { margin-top: 8px; font-size: 1.08rem; line-height: 1.65; color: var(--ink); }
+.guia__foto { margin: 28px 0 0; }
+.guia__foto img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius); background: var(--navy-2); }
+.guia__foto figcaption { margin-top: 10px; font-size: .88rem; color: var(--ink-soft); }
+.guia__lista { margin-top: 16px; padding-left: 1.4em; display: grid; gap: 12px; font-size: 1.04rem; line-height: 1.65; color: var(--ink-soft); }
+.guia__lista strong { color: var(--navy); }
+.guia__lista--pasos strong { display: block; margin-bottom: 2px; font-family: var(--f-head); font-weight: 600; }
+.guia__lista li::marker { color: var(--gold); font-weight: 700; }
+.guia__fuentes { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .88rem; color: var(--ink-soft); }
+.guia__cuerpo .guia__fuentes h2 { margin-top: 0; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.guia__fuentes ul { margin-top: 8px; padding-left: 1.2em; display: grid; gap: 6px; }
+.guia__otras { margin-top: 40px; font-size: 1.05rem; color: var(--navy); }
+.guias-indice .svc-tarjetas h2 { font-size: 1.12rem; line-height: 1.3; color: var(--navy); }
+
+/* Pie: "Ver todos los servicios" y el enlace a las guías; en celular uno debajo del otro, en pantallas anchas en la misma línea */
+.footer__todos { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.footer__todos span { display: none; color: var(--on-dark-soft); }
+@media (min-width: 640px) {
+  .footer__todos { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .footer__todos span { display: inline; }
+}
