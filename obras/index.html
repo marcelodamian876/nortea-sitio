@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Nortea</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-E0FINn7+2aPWl//sGe6VccsSdeSkc5i1Jujdbp7bd9g=' 'sha256-Z5MFqcm83CExNR9xLw/f7aWfw8KVGl49N/f2QZ/VShc=' 'sha256-Bby9FGq72ormy+fUbnmFuZdem0ryAVFByCBQTmxMSU4=' 'sha256-P9+fAmZv6LoQ+1axPwT3rayhcEwFJaN+W5GRV9dTrWE=' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/ 'wasm-unsafe-eval'; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/dist/worker.min.js; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/spa/4.0.0_best_int/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-E0FINn7+2aPWl//sGe6VccsSdeSkc5i1Jujdbp7bd9g=' 'sha256-Z5MFqcm83CExNR9xLw/f7aWfw8KVGl49N/f2QZ/VShc=' 'sha256-YVs2k8VZN3dgGgw8YjEOOJjRDb5jNmla/wSkmG1NvMo=' 'sha256-P9+fAmZv6LoQ+1axPwT3rayhcEwFJaN+W5GRV9dTrWE=' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/ 'wasm-unsafe-eval'; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/dist/worker.min.js; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/spa/4.0.0_best_int/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="/obras/manifest.webmanifest">
 <link rel="icon" href="/assets/img/marca/favicon-32.png" sizes="32x32">
@@ -1160,7 +1160,7 @@ const Datos = (() => {
       modo = modo || modoIni || (ls.get("nortea_llave") ? "dueno" : "sup");   // sin llave guardada, lo normal es que sea un supervisor
       const dueno = modo === "dueno";
       const info = dueno ? "Pega la dirección de tu hoja (la que termina en /exec) y tu llave, o tu acceso completo."
-        : msg || (url ? "Entra con tu usuario y contraseña." : "Abre el link que te mandó tu jefe para entrar");
+        : msg || (url ? "Entra con tu usuario y contraseña." : "Abre el link que te mandó tu jefe para entrar. Si ya la instalaste, cópialo y pégalo aquí en «Usuario».");   // la app instalada en el iPhone no comparte lo que guardó Safari
       v = document.createElement("div"); v.id = "conf-nortea";
       v.innerHTML = `<style>${CSS_LOGIN}</style><form autocomplete="on" novalidate><div class="cn-c">
           <button type="button" class="cn-logo" data-logo aria-label="Nortea"><i aria-hidden="true"></i></button>
@@ -1220,7 +1220,7 @@ const Datos = (() => {
           else {
             const lk = us.includes("#acceso=") || /script\.google\.com/.test(us) ? deLink(us) : null;
             if (lk) { url = lk.url; ls.set("nortea_api", url); f.us.value = lk.usuario || ""; poner("Listo. Ahora escribe tu usuario y contraseña.", true); f.us.focus(); return; }
-            if (!url) { poner("Abre el link que te mandó tu jefe para entrar."); return; }
+            if (!url) { poner("Abre el link que te mandó tu jefe para entrar, o pégalo aquí en «Usuario»."); return; }
             if (!us || !f.pw.value) { poner(!us ? "Escribe tu usuario." : "Escribe tu contraseña."); return; }
             poner("Entrando…", true);
             try {
@@ -3712,11 +3712,11 @@ const fmtDias = (d) => {
 };
 // raya de una semana: lo marcado (con medios días, horas, domingo y festivos) y lo estimado si los que faltan
 // van completos todos los días que quedan hasta el sábado (el domingo y los festivos no se suponen)
-function rayaSemana(o, lunes) {
+function rayaSemana(o, lunes, solo) {   // solo: Set de ids (si viene, nada más esas personas)
   lunes = lunes || lunesDe(hoy());
   const cfg = cfgAsis(o), ds = semanaDe(lunes), h = hoy(), por = {};
   let marcado = 0, estimado = 0;
-  personalDe(o, lunes).forEach((p) => {
+  personalDe(o, lunes).filter((p) => !solo || solo.has(p.id)).forEach((p) => {
     const dia = diaDe(p, cfg);
     let dinero = 0, nd = 0;
     ds.forEach((f, i) => {
@@ -3732,6 +3732,15 @@ function rayaSemana(o, lunes) {
     marcado += dinero; por[p.id] = { dinero, dias: nd };
   });
   return { marcado: round2(marcado), estimado: round2(estimado), dias: ds, lunes, por, cfg };
+}
+// raya del aviso del inicio (7 dic): como en el Sábado de pagos, solo quien va «por raya» y sigue en la obra, y solo si
+// esa gente tuvo asistencia esta semana o la pasada. Una obra parada, o que ya acabó y espera un detalle, no avisa raya.
+function rayaAviso(o) {
+  const lunes = lunesDe(hoy()), ps = personalDe(o, lunes).filter((p) => p.pago === "raya");
+  if (!ps.length) return null;
+  const dias = semanaDe(masDias(lunes, -7)).concat(semanaDe(lunes));
+  if (!dias.some((f) => { const a = asisDe(o.clave, f); return a && ps.some((p) => marcaDe(a, p.id) > 0); })) return null;
+  return rayaSemana(o, lunes, new Set(ps.map((p) => p.id)));
 }
 function cfgTxt(cfg) {
   const m = { 1: "normal", 1.5: "× 1.5", 2: "doble", 3: "triple" };
@@ -4499,7 +4508,7 @@ function avisosLista() {
     const c = calc(o), pz = plazo(o);
     // ritmo de gasto: lo gastado en las últimas 3 semanas (o desde que empezó, si es menos)
     const porSemana = ritmoSemanal(o, c);
-    const r = (o.personal || []).length ? rayaSemana(o) : null;
+    const r = (o.personal || []).length ? rayaAviso(o) : null;
     const alcanza = c.falta_gastar != null && c.falta_gastar <= c.en_caja;
     if (c.en_caja < 0 && c.falta_cobrar > 0) xs.push({ n: 3, o, k: 'cobrar|' + o.clave, t: `Cobra en ${nom}: llevas ${money0(-c.en_caja)} de tu bolsa y faltan ${money0(c.falta_cobrar)} por cobrar.` });
     else if (r && r.estimado > 0 && r.estimado > c.en_caja) xs.push({ n: 3, o, k: 'raya|' + o.clave, t: `Raya del sábado en ${nom}: son ~${money0(r.estimado)} y en caja hay ${money0(c.en_caja)}.` });
@@ -4728,7 +4737,7 @@ function abrirSupervisor(id) {
 function hojaSupervisor() {
   const os = activas(), x = F.prev;
   let b = `<label class="fl" for="s-nom">Nombre</label><input class="field" id="s-nom" autocomplete="off" placeholder="Ej. Arq. Juan Pérez" value="${esc(F.snom)}">
-    <label class="fl" for="s-usu">Usuario (con este entra)</label><input class="field" id="s-usu" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Ej. juan" value="${esc(F.susu)}">`;
+    <label class="fl" for="s-usu">Usuario (con este entra)</label><input class="field" id="s-usu" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" placeholder="Su correo (o un nombre corto)" value="${esc(F.susu)}">`;
   if (!x) b += `<label class="fl" for="s-clave">Contraseña (mínimo 6; se la mandas tú)</label><input class="field" id="s-clave" autocomplete="off" autocapitalize="none" value="${esc(F.sclave)}">`;
   b += `<span class="fl">¿Qué obras ve?</span>${os.length ? chipsMulti("sobras", os.map((o) => [o.clave, nomCorto(o)]), F.sobras) : `<p class="nota" style="margin:0">No hay obras activas.</p>`}
     <p class="err" id="s-err" hidden style="margin-top:10px"></p>`;
@@ -4760,13 +4769,14 @@ async function guardarSupervisor() {
 }
 // el mensaje para mandarle por WhatsApp: link, usuario y contraseña
 function mensajeAcceso(nombre, usuario, clave) {
-  return `Hola ${primerNombre(nombre) || nombre}, ya tienes acceso a la app de NORTEA.\n1. Abre este link: ${Datos.linkSup(usuario)}\n2. Usuario: ${usuario}${clave ? `\n   Contraseña: ${clave}` : "\n   Contraseña: la que te di"}\n3. Para tenerla como app: en Safari toca Compartir → «Agregar a pantalla de inicio».`;
+  // el iPhone guarda aparte lo de Safari y lo de la app instalada: la primera vez desde el ícono se pega el link en «Usuario»
+  return `Hola ${primerNombre(nombre) || nombre}, ya tienes acceso a la app de NORTEA.\n1. Abre este link en Safari: ${Datos.linkSup(usuario)}\n2. Usuario: ${usuario}${clave ? `\n   Contraseña: ${clave}` : "\n   Contraseña: la que te di"}\n3. Para tenerla como app: en Safari toca Compartir → «Agregar a pantalla de inicio» y ábrela desde el ícono «Nortea».\n4. Si al abrirla te pide el link, cópialo de este mensaje y pégalo en «Usuario».`;
 }
 function mostrarAcceso(id, nombre, usuario, clave) {
   mostrarHoja({ mode: "supok", id: null, obra: null, chica: true, smsg: mensajeAcceso(nombre, usuario, clave), sclave: clave });
 }
 function hojaSupOk() {
-  return shell("Mándale su acceso", `<p class="ctx">${F.sclave ? "La contraseña solo se ve ahora: si se pierde, le pones otra." : "Por seguridad no se guarda la contraseña: si no la tiene, cámbiala."}</p><textarea class="field" id="s-msg" rows="7" style="margin-top:10px">${esc(F.smsg)}</textarea>`,
+  return shell("Mándale su acceso", `<p class="ctx">${F.sclave ? "La contraseña solo se ve ahora: si se pierde, le pones otra." : "Por seguridad no se guarda la contraseña: si no la tiene, cámbiala."}</p><textarea class="field" id="s-msg" rows="10" style="margin-top:10px">${esc(F.smsg)}</textarea>`,
     `<button type="button" class="btn main press" data-act="sup-copiar">Copiar mensaje</button><button type="button" class="btn sec2 press" data-act="cerrar">Listo</button>`);
 }
 function abrirClaveSup() {
