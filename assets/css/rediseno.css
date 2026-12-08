@@ -265,7 +265,8 @@
    ===================================================================== */
 .guia__titulo { max-width: 24ch; font-size: clamp(1.8rem, 6.5vw, 2.9rem); }
 .guia__meta { margin-top: 16px; font-size: .9rem; color: var(--on-dark-soft); }
-/* Encabezado y texto de la guía en la misma columna de lectura */
+/* Encabezado y texto de la guía en la misma columna de lectura; el texto empieza cerca del encabezado */
+.section.guia__seccion { padding-top: clamp(32px, 5vw, 56px); }
 .guia__ancho, .guia__cuerpo { max-width: 760px; }
 .guia__cuerpo { color: var(--ink); }
 .guia__cuerpo > p { margin-top: 16px; font-size: 1.06rem; line-height: 1.7; color: var(--ink-soft); }
